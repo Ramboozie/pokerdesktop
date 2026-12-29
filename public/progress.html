@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poker Planner — Progress</title>
+<style>
+  :root { --bg:#030712; --panel:#111827; --border:#1f2937; --green:#34d399; --amber:#fbbf24; --red:#f87171; --dim:#9ca3af; --text:#f9fafb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,'Segoe UI',Roboto,sans-serif; padding:32px 16px 80px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:26px; } .sub { color:var(--dim); font-size:14px; margin-bottom:28px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.8px; color:var(--amber); border-bottom:1px solid var(--border); padding-bottom:8px; margin:36px 0 14px; }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; }
+  .links { display:flex; flex-wrap:wrap; gap:10px; }
+  .links a, .btn { display:inline-block; background:#064e3b55; border:1px solid #05966955; color:var(--green); text-decoration:none; font-size:13px; font-weight:600; padding:9px 14px; border-radius:10px; cursor:pointer; }
+  .links a:hover, .btn:hover { background:#064e3b99; }
+  .phase { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--border); font-size:14px; }
+  .phase:last-child { border-bottom:none; }
+  .tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; white-space:nowrap; margin-top:2px; }
+  .done { background:#064e3b; color:var(--green); } .next { background:#78350f; color:var(--amber); } .later { background:#1f2937; color:var(--dim); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px; }
+  .stat { background:#0b1220; border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .stat .name { font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:.5px; }
+  .stat .pct { font-size:26px; font-weight:700; color:var(--green); margin:4px 0; }
+  .stat .n { font-size:12px; color:var(--dim); }
+  .stat.low { border-color:#78350f; } .stat.low .pct { color:var(--amber); }
+  .flag { display:inline-block; font-size:10px; font-weight:700; background:#78350f; color:var(--amber); padding:1px 6px; border-radius:6px; margin-left:6px; vertical-align:middle; }
+  .bars { display:flex; flex-direction:column; gap:14px; }
+  .barrow .lbl { font-size:12px; color:var(--dim); margin-bottom:4px; display:flex; justify-content:space-between; }
+  .bar { display:flex; height:22px; border-radius:6px; overflow:hidden; background:#0b1220; }
+  .seg { display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; color:#06210f; min-width:0; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--dim); margin-top:12px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; }
+  .note { font-size:12.5px; color:var(--dim); margin-top:12px; line-height:1.5; }
+  .err { color:var(--red); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Poker Planner — Progress</h1>
+  <div class="sub">Live status page. The stats below are computed by the real <code>statsEngine.js</code> on the demo data.</div>
+
+  <h2>Open the app</h2>
+  <div class="panel">
+    <div class="links">
+      <a href="/dashboard" target="_blank">Dashboard</a>
+      <a href="/dashboard/plan" target="_blank">Dashboard › Plan</a>
+      <a href="/stats" target="_blank">Stats</a>
+      <a href="/hands" target="_blank">Hands</a>
+      <a href="/study" target="_blank">Study</a><a href="/study/notes" target="_blank">Study › Notes</a>
+    </div>
+    <div class="note">Stats and Hands start empty. Use the Stats page's <b>Import pokerapp Backup</b> button with
+      <a class="btn" href="/demo-backup.json" download>demo-backup.json</a> (30 demo hands, 3 sessions) to fill them in.</div>
+  </div>
+
+  <h2>Roadmap</h2>
+  <div class="panel">
+    <div class="phase"><span class="tag done">DONE</span><div><b>Scaffold + Plan / Stats / Hands / Study pages</b> — React + Vite + Tailwind, pokerapp theme, editable multi-plan data model.</div></div>
+    <div class="phase"><span class="tag done">DONE</span><div><b>Phase 1 — Stat engine</b> — VPIP, PFR, 3-bet, fold to 3-bet, c-bet, fold to c-bet, donk, probe, delayed c-bet. 21 tests passing. Low-sample flag under 10.</div></div>
+    <div class="phase"><span class="tag next">NEXT</span><div><b>Phase 2 — Shared filter layer</b> — one filter hook driving both Hands and the new Spots page.</div></div>
+    <div class="phase"><span class="tag later">LATER</span><div><b>Phase 3 — Spots charts</b> — action distribution per street, bet sizing, board texture, cumulative results.</div></div>
+    <div class="phase"><span class="tag later">LATER</span><div><b>Phase 4 — Drill-down</b> — click a chart segment, land on the matching hands.</div></div>
+    <div class="phase"><span class="tag later">LATER</span><div><b>Study tools, hand replay, cloud sync, shipping</b> — deferred by choice.</div></div>
+  </div>
+
+  <h2>Stat engine on demo data <span id="meta" style="color:var(--dim);text-transform:none;letter-spacing:0"></span></h2>
+  <div class="panel"><div id="stats" class="grid"></div>
+    <div class="note"><span class="flag">LOW n</span> means fewer than 10 opportunities. The stat is still shown, just flagged. With only 30 demo hands, most postflop stats will carry it — that's expected.</div>
+  </div>
+
+  <h2>Hero action distribution by street</h2>
+  <div class="panel"><div id="dist" class="bars"></div>
+    <div class="legend">
+      <span><i style="background:#34d399"></i>bet</span><span><i style="background:#fbbf24"></i>raise</span>
+      <span><i style="background:#60a5fa"></i>call</span><span><i style="background:#9ca3af"></i>check</span><span><i style="background:#f87171"></i>fold</span>
+    </div>
+  </div>
+  <div id="error" class="err"></div>
+</div>
+
+<script type="module">
+  import { aggregateStats, heroActionDistribution, LOW_SAMPLE_THRESHOLD } from '/src/lib/statsEngine.js'
+
+  const LABELS = {
+    vpip: 'VPIP', pfr: 'PFR', threeBet: '3-Bet', foldToThreeBet: 'Fold to 3-Bet',
+    cbet: 'C-Bet', foldToCbet: 'Fold to C-Bet', facedCbet: 'Faced C-Bet',
+    donk_flop: 'Donk Bet (Flop)', donk_turn: 'Donk Bet (Turn)', donk_river: 'Donk Bet (River)',
+    probe_flop: 'Probe (Flop)', probe_turn: 'Probe (Turn)', probe_river: 'Probe (River)',
+    delayedCbet_turn: 'Delayed C-Bet (Turn)',
+  }
+  const COLORS = { bet: '#34d399', raise: '#fbbf24', call: '#60a5fa', check: '#9ca3af', fold: '#f87171' }
+
+  try {
+    const res = await fetch('/demo-backup.json')
+    const data = await res.json()
+    const hands = data.hands
+    document.getElementById('meta').textContent = `· ${hands.length} hands`
+    const stats = aggregateStats(hands)
+
+    document.getElementById('stats').innerHTML = Object.keys(LABELS).map(key => {
+      const s = stats[key]
+      if (!s) return `<div class="stat low"><div class="name">${LABELS[key]}</div><div class="pct">—</div><div class="n">no opportunities yet</div></div>`
+      const low = s.lowSample
+      return `<div class="stat ${low ? 'low' : ''}">
+        <div class="name">${LABELS[key]}${low ? '<span class="flag">LOW n</span>' : ''}</div>
+        <div class="pct">${s.pct == null ? '—' : s.pct.toFixed(0) + '%'}</div>
+        <div class="n">${s.made} of ${s.opportunity} opportunities</div></div>`
+    }).join('')
+
+    document.getElementById('dist').innerHTML = ['preflop', 'flop', 'turn', 'river'].map(street => {
+      const d = heroActionDistribution(hands, street)
+      const segs = Object.entries(d.counts).filter(([, n]) => n > 0).map(([type, n]) => {
+        const pct = (n / d.total) * 100
+        return `<div class="seg" style="width:${pct}%;background:${COLORS[type]}" title="${type}: ${n}">${pct >= 9 ? type + ' ' + pct.toFixed(0) + '%' : ''}</div>`
+      }).join('')
+      return `<div class="barrow"><div class="lbl"><span>${street}</span><span>${d.total} actions${d.lowSample ? ' · LOW n' : ''}</span></div>
+        <div class="bar">${segs || ''}</div></div>`
+    }).join('')
+  } catch (e) {
+    document.getElementById('error').textContent = 'Could not load demo data or engine: ' + e.message
+  }
+</script>
+</body>
+</html>

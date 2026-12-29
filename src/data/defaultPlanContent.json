@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Poker Season Plan",
+    "subtitle": "Winter Season — Oct 2026 to Apr 2027 · Florida · 2/5 NL Live"
+  },
+  "goalStrip": [
+    { "value": "$4,000", "label": "Monthly Goal" },
+    { "value": "1.5x", "label": "Sessions / Week" },
+    { "value": "~$103", "label": "$/hr Needed" },
+    { "value": "~21", "label": "BB/hr Needed" }
+  ],
+  "ganttMermaid": "gantt\n    title Poker Season Plan \u2014 Oct 2026 to Apr 2027\n    dateFormat YYYY-MM-DD\n    axisFormat %b %d\n\n    section Phase 0 - Setup\n    Bankroll check + app setup            :setup, 2026-09-29, 6d\n\n    section Phase 1 - Ramp-Up (study heavy, 1 sess/wk)\n    Wk1 Preflop ranges & sizing            :w1, 2026-10-05, 7d\n    Wk2 Pot odds & c-betting                :w2, after w1, 7d\n    Wk3 Reading splashy live players        :w3, after w2, 7d\n    Wk4 Bankroll & game selection            :w4, after w3, 7d\n    Ramp-Up Review Milestone                :milestone, m1, 2026-11-01, 0d\n\n    section Phase 2 - Build Volume (1 to 1.5 sess/wk)\n    Nov build (1-1.25 sess/wk)             :p2a, 2026-11-02, 30d\n    Dec build (1.25-1.5 sess/wk)           :p2b, after p2a, 26d\n    1-Month Checkpoint Milestone            :milestone, m2, 2026-11-30, 0d\n    Quarter Review Milestone                :milestone, m3, 2026-12-27, 0d\n\n    section Phase 3 - Full Grind (1.5 sess/wk avg)\n    Jan full pace                          :p3a, 2026-12-28, 35d\n    Jan Review Milestone                    :milestone, m4a, 2027-01-31, 0d\n    Feb full pace                          :p3b, after p3a, 28d\n    Feb Review Milestone                    :milestone, m4b, 2027-02-28, 0d\n    Mar full pace                          :p3c, after p3b, 28d\n    Mar Review Milestone                    :milestone, m4c, 2027-03-28, 0d\n\n    section Phase 4 - Taper & Review\n    Taper play (1 sess/wk) + full audit     :p4, 2027-03-29, 28d\n    Season Close-Out Milestone              :milestone, m5, 2027-04-25, 0d",
+  "sections": [
+    {
+      "id": "phase-overview",
+      "title": "Phase Overview",
+      "type": "cards",
+      "items": [
+        { "colorClass": "p1", "tag": "Phase 1 \u00b7 Oct 5 \u2013 Nov 1", "title": "Ramp-Up", "body": "Rebuild fundamentals: preflop ranges, sizing, position, pot odds/equity, live reads for splashy pools. 1 session/wk \u00b7 3-4 study hrs/wk." },
+        { "colorClass": "p2", "tag": "Phase 2 \u00b7 Nov 2 \u2013 Dec 27", "title": "Build Volume", "body": "Add postflop/GTO+ depth (multiway pots, sizing vs. recreational tendencies); ramp to 1.5 sessions/wk avg. 2-3 study hrs/wk." },
+        { "colorClass": "p3", "tag": "Phase 3 \u00b7 Dec 28 \u2013 Mar 28", "title": "Full Grind", "body": "Maintain 1.5 sessions/wk avg + cadence. Monthly leak review from tracked data; targeted GTO+ sims. 2 study hrs/wk." },
+        { "colorClass": "p4", "tag": "Phase 4 \u00b7 Mar 29 \u2013 Apr 25", "title": "Taper & Review", "body": "Season review, results audit, offseason plan. Taper to 1 session/wk, review-only study." }
+      ]
+    },
+    {
+      "id": "math",
+      "title": "The Math Behind the Goal",
+      "type": "table",
+      "columns": ["Metric", "Value"],
+      "rows": [
+        ["Sessions/month (1.5/wk \u00d7 4.33 wks)", "~6.5 sessions"],
+        ["Assumed avg session length", "6 hrs"],
+        ["Hours/month", "~39 hrs"],
+        ["Required win rate to hit $4k/mo", "~$100/hr"],
+        ["In BB/hr terms (2/5, $5 = 1BB)", "~20 BB/hr"]
+      ],
+      "callout": "Reality check: 20 BB/hr is a high winrate \u2014 great regulars in good live 2/5 usually run 3\u20138 BB/hr ($15\u201340/hr) long-run; splashy/soft tables and short-term variance can push this much higher, but don't anchor your confidence to hitting $4k every single month. Track your actual BB/hr in the app starting Week 1 so by December you have a real number to re-forecast against."
+    },
+    {
+      "id": "monthly-targets",
+      "title": "Monthly Targets \u2014 Volume, Hours & Win Rate",
+      "type": "monthly",
+      "columns": ["Month", "Phase", "Sessions", "Play Hrs", "Study Hrs", "Win Rate Needed", "$ Target"],
+      "rows": [
+        { "monthKey": "2026-10", "cells": ["Oct (Ramp-Up)", "1", "~4 (1/wk)", "~24", "~14-16", "n/a \u2014 skill-building", "Bonus only"], "bb": 5 },
+        { "monthKey": "2026-11", "cells": ["Nov (Build)", "2", "~5 (1-1.25/wk)", "~30", "~10-12", "~$85-100/hr", "Stretch: $2.5-3k"], "bb": 5 },
+        { "monthKey": "2026-12", "cells": ["Dec (Build)", "2", "~6 (1.25-1.5/wk)", "~36", "~8-10", "~$95-110/hr", "Stretch: $3.5-4k"], "bb": 5 },
+        { "monthKey": "2027-01", "cells": ["Jan (Full Grind)", "3", "~6.5 (1.5/wk)", "~39", "~8", "~$103/hr (~21 BB/hr)", "$4,000"], "bb": 5 },
+        { "monthKey": "2027-02", "cells": ["Feb (Full Grind, short mo.)", "3", "~6 (1.5/wk, 28d)", "~36", "~8", "~$111/hr (~22 BB/hr)", "$4,000"], "bb": 5 },
+        { "monthKey": "2027-03", "cells": ["Mar (Full Grind)", "3", "~6.5 (1.5/wk)", "~39", "~8", "~$103/hr (~21 BB/hr)", "$4,000"], "bb": 5 },
+        { "monthKey": "2027-04", "cells": ["Apr (Taper, through 25th)", "4", "~4 (1/wk)", "~24", "Review only", "n/a \u2014 wind-down", "Season audit"], "bb": 5 }
+      ],
+      "totalRow": ["Season Total", "\u2014", "~38 sessions", "~228 hrs", "\u2014", "~$104/hr blended (Dec\u2013Mar)", "~$16k realistic full-pace total"],
+      "callout": "The $4k/month target is only \"live\" once you're at full 1.5 sessions/week pace (Dec onward). Oct-Nov are deliberately lighter on volume and profit expectation \u2014 that time is bought back with fundamentals and leak-fixing so your Dec-Mar win rate has a real shot at ~$100+/hr instead of guessing. If your tracked BB/hr by the Nov 30 checkpoint is running well below ~20 BB/hr, that's the signal to extend the ramp-up, raise session volume beyond 1.5/wk, or reset the monthly $ target to something your actual data supports."
+    },
+    {
+      "id": "weekly-structure",
+      "title": "Weekly Structure (Phases 2-3, Steady State)",
+      "type": "table",
+      "narrow": true,
+      "columns": ["Day", "Activity"],
+      "rows": [
+        ["Mon", "Study \u2014 CrushLivePoker.com video (1 topic), 60-90 min"],
+        ["Tue", "Off / light hand review from last session"],
+        ["Wed", "Study \u2014 GTO+ sim review tied to a leak from last session (45-60 min)"],
+        ["Thu", "Off"],
+        ["Fri or Sat", "Play session #1 (live 2/5, 5-8 hrs)"],
+        ["Sun (2nd session weeks)", "Play session #2"],
+        ["Sun", "Weekly Review (30 min) \u2014 log/verify sessions in pokerapp, pull win-rate & hours stats, pick next week's study topic from biggest leak"]
+      ],
+      "callout": "1.5 sessions/week is an average \u2014 alternate between 1-session and 2-session weeks (3 sessions per 2-week cycle). During Phase 1 (Weeks 1-4), drop to 1 play session/week and use the extra time for structured fundamentals study."
+    },
+    {
+      "id": "clp-roadmap",
+      "title": "CrushLivePoker.com Course Roadmap (Hold'em Only)",
+      "type": "table",
+      "columns": ["Course", "Modules / Lessons", "Runtime", "Season Role"],
+      "rows": [
+        ["Fast Track Poker (Ki Lee) \u2014 crushlivepoker.com/courses/fast-track-poker", "10 / 49", "~11h 50m", "Phase 1 \u2014 basics review/ramp-up. Lays the technical/math foundation."],
+        ["The Blueprint to Crush Live Poker (Nate Schmitt) \u2014 crushlivepoker.com/courses/the-blueprint-to-crush-live-poker", "9 / 54", "~7h 03m", "Phase 2 \u2014 build volume. Schmitt is an actual 2/5+ live crusher \u2014 coach-matched to your stakes."],
+        ["Crushing Live NL Hold'em (2025 and Beyond) (Bart Hanson / Ki Lee) \u2014 crushlivepoker.com/courses/crushing-no-limit-holdem-poker", "6 / 87", "~50h 15m", "Phases 2-3 \u2014 the deep library; includes a \"Low Stakes\" module matching 2/5 directly."]
+      ],
+      "callout": "Excluded: PLO Battle Plan \u2014 that's Omaha, not relevant to your Hold'em focus. Across the three courses above there's ~69 hours of Hold'em-specific content \u2014 comfortably more than you'll consume this season at 2-4 hrs/wk."
+    },
+    {
+      "id": "phase1-curriculum",
+      "title": "Study Curriculum \u2014 Phase 1 Ramp-Up: Fast Track Poker",
+      "type": "table",
+      "columns": ["Week", "Fast Track Poker Modules", "Runtime", "GTO+ Sim Focus"],
+      "rows": [
+        ["1 (Oct 5)", "M1 Pre Flop + M2 Preflop 2.0 + M3 Newest Ranges (Solved for Live!)", "~3h 40m", "Basic single-raised-pot preflop ranges vs. GTO+ baseline"],
+        ["2 (Oct 12)", "M4 Basic Math (pot odds, combos, blockers, equity) + M5 Post Flop Fundamentals + M6 Flop Play", "~2h 44m", "Flop c-bet sizing in single-raised pots (heads-up)"],
+        ["3 (Oct 19)", "M7 Advanced Math (implied odds, SPR, EV, indifference) + M8 Turn Play", "~1h 41m", "Multiway pot equity realization sims"],
+        ["4 (Oct 26)", "M9 River Play + M10 Putting It All Together (Hand History Review)", "~3h 45m", "Review Week 1-3 hand histories against GTO+ baselines; flag top 3 leaks"]
+      ]
+    },
+    {
+      "id": "phase2-curriculum",
+      "title": "Study Curriculum \u2014 Phase 2 Build Volume: Blueprint \u2192 Crushing NL Hold'em",
+      "type": "table",
+      "columns": ["Weeks", "Focus", "Runtime"],
+      "rows": [
+        ["5-6 (Nov 2-15)", "Blueprint M1-5: Foundations, Before the Flop, On the Flop, 4th Street, 5th Street", "~4h"],
+        ["7-8 (Nov 16-29)", "Blueprint M6-9: The Art of Bet Sizing, Playing Multiway Pots, Beating Specific Opponents, Everything Else", "~3h"],
+        ["9-10 (Nov 30-Dec 13)", "Crushing NL Hold'em Module 1: Basic Concepts (13 lessons) \u2014 refresh/deepen now that live reps are back", "~9h"],
+        ["11-12 (Dec 14-27)", "Crushing NL Hold'em Module 2: Definitive Guide to Small Stakes Exploits (10 lessons)", "~6h 39m"]
+      ]
+    },
+    {
+      "id": "phase3-curriculum",
+      "title": "Study Curriculum \u2014 Phase 3 Full Grind: Leak-Driven Priority Queue",
+      "type": "table",
+      "columns": ["Priority", "Module", "Lessons", "Runtime", "Why"],
+      "rows": [
+        ["1", "Module 3: WINNING at the Low Stakes", "16", "~11h 47m", "Closest direct match to your 2/5 game"],
+        ["2", "Module 4: Continuation Betting", "9", "~7h 36m", "Most common postflop decision in NLHE \u2014 always relevant"],
+        ["3", "Module 6: Intermediate Concepts", "8", "~6h 53m", "Next step once fundamentals + low-stakes exploits are solid"],
+        ["4 (bonus)", "Module 5: WINNING at the High and Upper Mid Stakes", "12", "~8h 17m", "Optional \u2014 useful once games/stakes get bigger or splashier"]
+      ],
+      "callout": "From Week 13 onward, each week's specific lesson pick is driven by the #1 leak surfaced in your prior week's pokerapp session notes/results \u2014 this table is the pool to draw from, not a rigid order."
+    },
+    {
+      "id": "milestones",
+      "title": "Milestones & Checkpoints",
+      "type": "checklist",
+      "items": [
+        { "date": "Oct 4", "text": "pokerapp set up to log every session (buy-in, cash-out, hours, stakes, notes); starting bankroll recorded", "done": false },
+        { "date": "Oct 26", "text": "End of ramp-up: 4 study weeks done, at least 4 sessions logged, top 3 leaks identified", "done": false },
+        { "date": "Nov 30", "text": "1 month at full volume; first real BB/hr and $/hr numbers in hand; re-forecast $4k/mo feasibility against actual data", "done": false },
+        { "date": "Dec 27", "text": "Quarter review: total hours, total net, effective hourly rate vs. the $100/hr target; adjust volume or stakes if needed", "done": false },
+        { "date": "Jan 31 / Feb 28 / Mar 28", "text": "Monthly reviews: net $, hours, BB/hr trend, biggest recurring leak", "done": false },
+        { "date": "Apr 25", "text": "Season close-out: full P&L, hours, winrate, lessons for next season", "done": false }
+      ]
+    },
+    {
+      "id": "tracking",
+      "title": "Tracking Discipline",
+      "type": "list",
+      "items": [
+        "Log every session in pokerapp within 24 hrs (buy-in, cash-out, duration, stakes, game texture/notes, +1 key hand to review)",
+        "Every Sunday: pull stats from pokerapp (net $, $/hr, hours) and compare to the $100/hr benchmark",
+        "Every month-end: full review \u2014 is volume on pace (1.5/wk avg)? Is winrate trending toward target? Adjust study topics and/or game selection accordingly"
+      ]
+    }
+  ]
+}
