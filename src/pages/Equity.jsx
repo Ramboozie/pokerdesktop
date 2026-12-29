@@ -6,6 +6,8 @@ import { intToStr, cardInt } from '../lib/cards.js'
 import { parseRange, expandKeys } from '../lib/rangeParser.js'
 import { exactEquity, computeEquityMulti } from '../lib/equity.js'
 import { loadNamedRanges, saveNamedRange, deleteNamedRange } from '../lib/namedRanges.js'
+import { useReference } from '../store/ReferenceContext.jsx'
+import { RANGE_SOURCES } from '../lib/referenceData.js'
 import RangeGrid from '../components/RangeGrid.jsx'
 import CardSlotRow from '../components/CardPicker.jsx'
 import { Play, Copy, Check, Plus, X } from 'lucide-react'
@@ -64,6 +66,9 @@ function SidePanel({ index, side, setSide, takenCards, onRemove }) {
 }
 
 function RangeEditor({ side, setSide }) {
+  const { ranges: refRanges, source: refSource } = useReference()
+  const refSeats = Object.keys(refRanges)
+  const refLabel = RANGE_SOURCES[refSource]?.label || 'My own ranges'
   const [named, setNamed] = useState(loadNamedRanges)
   const [saving, setSaving] = useState(false)
   const [saveName, setSaveName] = useState('')
@@ -86,13 +91,20 @@ function RangeEditor({ side, setSide }) {
         <select
           value=""
           onChange={(e) => {
-            const r = named.find((x) => x.name === e.target.value)
+            const v = e.target.value
+            if (v.startsWith('ref:')) { const r = refRanges[v.slice(4)]; if (r) setSide({ ...side, rangeText: r.text }); return }
+            const r = named.find((x) => x.name === v)
             if (r) setSide({ ...side, rangeText: r.text })
           }}
           className="bg-gray-800 border border-gray-700 rounded-lg text-xs text-gray-300 px-2 py-1.5 min-w-0"
         >
           <option value="">Load saved range…</option>
           {named.map((r) => <option key={r.name} value={r.name}>{r.name}</option>)}
+          {refSeats.length > 0 && (
+            <optgroup label={`Reference: ${refLabel}`}>
+              {refSeats.map((seat) => <option key={seat} value={`ref:${seat}`}>{seat} open</option>)}
+            </optgroup>
+          )}
         </select>
         <button
           onClick={() => setSaving(!saving)}
@@ -309,8 +321,8 @@ export default function Equity() {
         )}
       </div>
 
-      <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 mt-4">
-        <CardSlotRow value={board} onChange={setBoard} max={5} taken={handCards} label="Board (optional — leave empty for preflop)" />
+      <div className="bg-gray-900 border border-gray-800 rounded-2xl p-5 sm:p-6 mt-4">
+        <CardSlotRow value={board} onChange={setBoard} max={5} taken={handCards} size="xxl" label="Board (optional — leave empty for preflop)" />
       </div>
 
       <div className="flex items-center gap-3 mt-4 flex-wrap">

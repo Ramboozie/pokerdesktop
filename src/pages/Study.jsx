@@ -4,7 +4,6 @@ import TabBar from '../components/TabBar.jsx'
 const TABS = [
   { to: '/study', label: 'Curriculum', end: true },
   { to: '/study/notes', label: 'Notes' },
-  { to: '/study/equity', label: 'Equity calculator' },
 ]
 
 export default function Study() {

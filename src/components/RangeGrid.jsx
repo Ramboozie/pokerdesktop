@@ -15,7 +15,7 @@ function cellAt(rowIdx, colIdx) {
   return { key: RANK_CHARS[colRank] + RANK_CHARS[rowRank] + 'o', kind: 'offsuit' }
 }
 
-export default function RangeGrid({ value, onChange, compact = false }) {
+export default function RangeGrid({ value, onChange, compact = false, readOnly = false }) {
   const [paintMode, setPaintMode] = useState(null) // 'add' | 'remove' | null
   const gridRef = useRef(null)
 
@@ -75,9 +75,9 @@ export default function RangeGrid({ value, onChange, compact = false }) {
               <button
                 key={`${r}-${c}`}
                 type="button"
-                onMouseDown={(e) => { e.preventDefault(); toggle(key) }}
-                onMouseEnter={() => paint(key)}
-                className={`flex items-center justify-center font-mono font-semibold ${sizeCls} ${base} hover:brightness-125 transition-colors`}
+                onMouseDown={readOnly ? undefined : (e) => { e.preventDefault(); toggle(key) }}
+                onMouseEnter={readOnly ? undefined : () => paint(key)}
+                className={`flex items-center justify-center font-mono font-semibold ${sizeCls} ${base} ${readOnly ? 'cursor-default' : 'hover:brightness-125'} transition-colors`}
               >
                 {key}
               </button>
@@ -87,7 +87,7 @@ export default function RangeGrid({ value, onChange, compact = false }) {
       </div>
       <div className="flex items-center justify-between mt-1.5 text-xs text-gray-500">
         <span>{combos} combos · {((combos / TOTAL_COMBOS) * 100).toFixed(1)}% of hands</span>
-        <button type="button" onClick={() => onChange('')} className="text-gray-500 hover:text-gray-300 underline underline-offset-2">clear</button>
+        {!readOnly && <button type="button" onClick={() => onChange('')} className="text-gray-500 hover:text-gray-300 underline underline-offset-2">clear</button>}
       </div>
     </div>
   )

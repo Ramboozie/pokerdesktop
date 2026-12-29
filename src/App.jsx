@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { PlanProvider } from './store/PlanContext.jsx'
 import { BridgeProvider } from './store/BridgeContext.jsx'
 import { FilterProvider } from './store/FilterContext.jsx'
+import { ReferenceProvider } from './store/ReferenceContext.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Goals from './pages/Goals.jsx'
@@ -13,12 +14,15 @@ import StudyCurriculum from './pages/StudyCurriculum.jsx'
 import StudyNotes from './pages/StudyNotes.jsx'
 import Equity from './pages/Equity.jsx'
 import Analysis from './pages/Analysis.jsx'
+import SimilarSpots from './pages/SimilarSpots.jsx'
+import Reference from './pages/Reference.jsx'
 
 export default function App() {
   return (
     <BridgeProvider>
       <PlanProvider>
         <FilterProvider>
+        <ReferenceProvider>
         <BrowserRouter>
           <div className="min-h-dvh flex flex-col md:flex-row bg-gray-950">
             <Sidebar />
@@ -41,11 +45,14 @@ export default function App() {
                 <Route path="/analysis" element={<Analysis />}>
                   <Route index element={<Navigate to="/analysis/equity" replace />} />
                   <Route path="equity" element={<Equity />} />
+                  <Route path="similar" element={<SimilarSpots />} />
+                  <Route path="reference" element={<Reference />} />
                 </Route>
               </Routes>
             </main>
           </div>
         </BrowserRouter>
+        </ReferenceProvider>
         </FilterProvider>
       </PlanProvider>
     </BridgeProvider>

@@ -3,6 +3,8 @@ import { SUIT_BY_ID } from '../constants/cardConstants.js'
 const SIZES = {
   md: 'min-w-[26px] px-1 h-7 text-sm',
   lg: 'min-w-[28px] px-1 h-9 text-sm sm:min-w-[30px] sm:h-10 sm:text-base lg:min-w-[34px] lg:px-1.5',
+  xl: 'min-w-[48px] px-1.5 h-14 text-2xl sm:min-w-[56px] sm:h-16 sm:text-3xl',
+  xxl: 'min-w-[58px] px-2 h-[4.5rem] text-3xl sm:min-w-[72px] sm:h-24 sm:text-4xl',
 }
 
 export default function Card({ card, size = 'md' }) {

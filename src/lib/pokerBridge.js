@@ -57,7 +57,7 @@ export function sessionPnLFromHands(sessionId, hands) {
   return hands.filter(h => h.sessionId === sessionId).reduce((sum, h) => {
     const amt = Number(h.amount) || 0
     if (h.result === 'won' || h.result === 'bluff-success') return sum + amt
-    if (h.result === 'lost' || h.result === 'bluff-fail') return sum - amt
+    if (h.result === 'lost' || h.result === 'bluff-fail' || h.result === 'folded') return sum - amt
     return sum
   }, 0)
 }

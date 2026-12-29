@@ -7,6 +7,8 @@ import Card from '../components/Card.jsx'
 
 const TABS = [
   { to: '/analysis/equity', label: 'Equity calculator' },
+  { to: '/analysis/similar', label: 'Similar spots' },
+  { to: '/analysis/reference', label: 'Reference ranges' },
 ]
 
 // Hands picker + loaded-hand strip shared by every analysis tool. The loaded
@@ -94,7 +96,7 @@ export default function Analysis() {
         )}
       </div>
 
-      <TabBar tabs={TABS} />
+      <TabBar tabs={TABS.map((t) => ({ ...t, to: `${t.to}${params.toString() ? `?${params}` : ''}` }))} />
       <Outlet />
     </div>
   )

@@ -5,6 +5,9 @@ import { computeEquityMulti } from '../lib/equity.js'
 import { summarizeRange } from '../lib/handClass.js'
 import { getReplayRanges, setReplayRange } from '../lib/replayRanges.js'
 import { heroCardsOf } from '../lib/handContext.js'
+import { useReference } from '../store/ReferenceContext.jsx'
+import { openSpot } from '../lib/referenceCheck.js'
+import { Link } from 'react-router-dom'
 import RangeGrid from './RangeGrid.jsx'
 import { Copy, Check, ChevronDown, ChevronRight } from 'lucide-react'
 
@@ -73,6 +76,9 @@ export function spotText(hand, step, board) {
 }
 
 export default function ReplayAnalysis({ hand, replay, step }) {
+  const { ranges: refRanges } = useReference()
+  const spot = openSpot(hand)
+  const outsideRef = spot && refRanges[spot.seat] && !refRanges[spot.seat].keys.has(spot.key) ? spot : null
   const [rangesVersion, setRangesVersion] = useState(0)
   const [copied, setCopied] = useState(false)
   const [breakdownSeat, setBreakdownSeat] = useState(null)
@@ -183,6 +189,12 @@ export default function ReplayAnalysis({ hand, replay, step }) {
           {copied ? <Check size={13} /> : <Copy size={13} />} Copy spot
         </button>
       </div>
+
+      {outsideRef && (
+        <Link to="/analysis/reference" className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 hover:bg-amber-500/20">
+          Open outside the reference range: {outsideRef.key} from {outsideRef.seat}
+        </Link>
+      )}
 
       {/* villain inputs */}
       <div className="space-y-2 mb-4">

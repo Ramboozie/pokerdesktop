@@ -46,7 +46,7 @@ function raiseCountThrough(actions, idx) {
 
 // A street counts as reached if its board cards were logged OR any actions
 // were logged for it (board entry is optional in the logger).
-function streetReached(hand, street) {
+export function streetReached(hand, street) {
   if ((hand.streetActions?.[street] || []).length > 0) return true
   if (street === 'flop') return (hand.boardCards?.flop || []).length >= 3
   if (street === 'turn') return (hand.boardCards?.turn || []).length >= 1
@@ -83,7 +83,7 @@ export function normalizeAllIns(streetActions = {}, { bb = 0, straddle = 0 } = {
   return out
 }
 
-function handBlinds(hand) {
+export function handBlinds(hand) {
   const bb = Number(String((hand.session && hand.session.stakes) || '').split('/')[1]) || 0
   return { bb, straddle: Number(hand.straddle && hand.straddle.amount) || 0 }
 }
